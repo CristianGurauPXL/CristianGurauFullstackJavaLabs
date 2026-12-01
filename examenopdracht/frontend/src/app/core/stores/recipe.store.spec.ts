@@ -67,6 +67,26 @@ describe('RecipeStore', () => {
     expect(store.error()).toBe('Het weekmenu kon niet geladen worden.');
   });
 
+  it('load() called again while a request runs cancels the first one and stays loading until the second answers', () => {
+    const first$ = new Subject<Recipe[]>();
+    const second$ = new Subject<Recipe[]>();
+    recipeServiceMock.findWeekMenu.mockReturnValueOnce(first$).mockReturnValueOnce(second$);
+
+    store.load();
+    store.load();
+
+    // switchMap unsubscribed from the first request ...
+    expect(first$.observed).toBe(false);
+    // ... but the second one is still running, so we are still loading.
+    expect(store.loading()).toBe(true);
+
+    second$.next(seedRecipes);
+    second$.complete();
+
+    expect(store.loading()).toBe(false);
+    expect(store.recipes()).toEqual(seedRecipes);
+  });
+
   it('load() clears a previous error when it is called again', () => {
     recipeServiceMock.findWeekMenu.mockReturnValueOnce(throwError(() => new Error('network')));
     store.load();

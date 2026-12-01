@@ -33,10 +33,12 @@ export const RecipeStore = signalStore(
         // switchMap: if load() is called again while a request is running, the old one is cancelled.
         switchMap(() =>
           recipeService.findWeekMenu().pipe(
+            // loading is set back to false in next/error, not in finalize: finalize also runs when
+            // switchMap cancels an old request, and would then end the loading state of the new one.
             tapResponse({
-              next: (recipes) => patchState(store, { recipes }),
-              error: () => patchState(store, { error: 'Het weekmenu kon niet geladen worden.' }),
-              finalize: () => patchState(store, { loading: false })
+              next: (recipes) => patchState(store, { recipes, loading: false }),
+              error: () =>
+                patchState(store, { error: 'Het weekmenu kon niet geladen worden.', loading: false })
             })
           )
         )
