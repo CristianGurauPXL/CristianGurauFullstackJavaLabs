@@ -1,0 +1,28 @@
+<article class="recipe card">
+  <h2>{{ recipe().name }}</h2>
+  <p class="recipe__description">{{ recipe().description }}</p>
+
+  <dl class="recipe__facts">
+    <div>
+      <dt>Bereidingstijd</dt>
+      <dd>{{ recipe().prepTimeMinutes }} min</dd>
+    </div>
+    <div>
+      <dt>Aantal personen</dt>
+      <dd>{{ recipe().servings }} {{ recipe().servings === 1 ? 'persoon' : 'personen' }}</dd>
+    </div>
+  </dl>
+
+  <div class="recipe__allergens">
+    <span class="recipe__label">Allergenen</span>
+    @if (recipe().allergens.length > 0) {
+      <ul>
+        @for (allergen of recipe().allergens; track allergen) {
+          <li class="chip">{{ allergen }}</li>
+        }
+      </ul>
+    } @else {
+      <span class="muted">Geen allergenen</span>
+    }
+  </div>
+</article>

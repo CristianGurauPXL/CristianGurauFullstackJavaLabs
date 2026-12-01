@@ -1,0 +1,13 @@
+{
+  "name": "maaltijdbox-mock-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal Express mock of the maaltijdbox backend, used by the frontend until the real gateway is reachable. Auth via X-USER + X-ROLE headers (based on the teacher's fake_backend/version1a).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

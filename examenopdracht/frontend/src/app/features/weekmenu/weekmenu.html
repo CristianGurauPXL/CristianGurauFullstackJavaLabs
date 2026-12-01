@@ -1,0 +1,28 @@
+<a class="back-link" routerLink="/welcome">← Terug naar overzicht</a>
+
+<header class="page-header">
+  <div>
+    <h1>Weekmenu</h1>
+    @if (!loading() && !error()) {
+      <p>{{ count() }} {{ count() === 1 ? 'recept' : 'recepten' }} deze week</p>
+    }
+  </div>
+</header>
+
+@if (error()) {
+  <p class="alert alert--error" role="alert">{{ error() }}</p>
+}
+
+@if (loading()) {
+  <p class="muted">Weekmenu laden…</p>
+} @else {
+  <div class="grid">
+    @for (recipe of recipes(); track recipe.id) {
+      <app-recipe-card [recipe]="recipe" />
+    } @empty {
+      @if (!error()) {
+        <p class="muted">Er staan deze week nog geen recepten op het menu.</p>
+      }
+    }
+  </div>
+}

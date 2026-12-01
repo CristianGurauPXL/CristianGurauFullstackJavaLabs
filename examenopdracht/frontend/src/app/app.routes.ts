@@ -15,5 +15,11 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadComponent: () => import('./features/welcome/welcome').then((m) => m.Welcome)
   },
+  {
+    path: 'weekmenu',
+    title: 'Weekmenu · Maaltijdbox',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/weekmenu/weekmenu').then((m) => m.Weekmenu)
+  },
   { path: '**', redirectTo: 'welcome' }
 ];

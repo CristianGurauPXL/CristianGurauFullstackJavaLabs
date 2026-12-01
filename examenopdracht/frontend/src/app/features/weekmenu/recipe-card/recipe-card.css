@@ -1,0 +1,59 @@
+:host {
+  display: block;
+}
+
+.recipe {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  padding: 22px;
+}
+
+.recipe h2 {
+  font-size: 1.15rem;
+}
+
+.recipe__description {
+  margin: 0;
+  flex: 1;
+  color: var(--color-text-muted);
+}
+
+.recipe__facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.recipe__facts dt,
+.recipe__label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.recipe__facts dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+}
+
+.recipe__allergens {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.recipe__allergens ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

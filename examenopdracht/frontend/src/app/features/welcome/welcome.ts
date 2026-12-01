@@ -14,7 +14,14 @@ export interface NavItem {
 }
 
 /** Every page of the app. The welcome page only shows the ones for the current role. */
-export const NAV_ITEMS: NavItem[] = [];
+export const NAV_ITEMS: NavItem[] = [
+  {
+    title: 'Weekmenu',
+    description: 'Bekijk de recepten van deze week, met bereidingstijd, aantal personen en allergenen.',
+    link: '/weekmenu',
+    roles: ['KLANT']
+  }
+];
 
 @Component({
   selector: 'app-welcome',
