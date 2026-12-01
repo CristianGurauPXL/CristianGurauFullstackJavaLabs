@@ -1,0 +1,22 @@
+@if (user(); as user) {
+  <header class="page-header">
+    <div>
+      <h1>Welkom, {{ user.username }}</h1>
+      <p>Je bent aangemeld als {{ roleLabels[user.role] | lowercase }}. Waar wil je naartoe?</p>
+    </div>
+  </header>
+}
+
+@if (items().length > 0) {
+  <nav class="tiles" aria-label="Pagina's">
+    @for (item of items(); track item.link) {
+      <a class="tile card" [routerLink]="item.link">
+        <h2>{{ item.title }}</h2>
+        <p>{{ item.description }}</p>
+        <span class="tile__go">Openen →</span>
+      </a>
+    }
+  </nav>
+} @else {
+  <p class="muted">Voor deze rol zijn er nog geen pagina's beschikbaar.</p>
+}

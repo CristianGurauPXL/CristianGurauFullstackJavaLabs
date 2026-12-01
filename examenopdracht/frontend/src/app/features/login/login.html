@@ -1,0 +1,28 @@
+<section class="login card">
+  <h1>Aanmelden</h1>
+  <p class="muted">Kies een gebruikersnaam en de rol waarmee je wil werken.</p>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="field">
+      <label for="username">Gebruikersnaam</label>
+      <input id="username" type="text" formControlName="username" autocomplete="off" placeholder="bv. an.peeters" />
+      @if (form.controls.username.invalid && form.controls.username.touched) {
+        <p class="field__error">Vul een gebruikersnaam in.</p>
+      }
+    </div>
+
+    <fieldset class="field">
+      <legend>Rol</legend>
+      <div class="roles">
+        @for (role of roles; track role) {
+          <label class="role">
+            <input type="radio" formControlName="role" [value]="role" />
+            <span>{{ roleLabels[role] }}</span>
+          </label>
+        }
+      </div>
+    </fieldset>
+
+    <button type="submit" class="btn btn--primary login__submit">Aanmelden</button>
+  </form>
+</section>
