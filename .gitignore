@@ -1,0 +1,5 @@
+# IntelliJ IDEA: personal IDE settings, not part of the project
+.idea/
+*.iml
+*.iws
+*.ipr
